@@ -2,11 +2,11 @@
 const { app, nativeImage, BrowserWindow, Tray, Menu, ipcMain, BrowserView, shell, powerMonitor, systemPreferences } = require('electron');
 const constants = require('./constants');
 const AutoLaunch = require('auto-launch')
-const contextMenu = require('electron-context-menu').default;
+const contextMenu = require('electron-context-menu').default; // ESM-only package; require(esm) doesn't unwrap the default export
 const BadgeGenerator = require('./badge_generator');
 const path = require('path');
 const CSSInjector = require('./utils/cssInjector');
-const Store = require('electron-store').default;
+const Store = require('electron-store').default; // ESM-only package; require(esm) doesn't unwrap the default export
 const Url = require('url');
 
 // Constants
