@@ -2,11 +2,11 @@
 const { app, nativeImage, BrowserWindow, Tray, Menu, ipcMain, BrowserView, shell, powerMonitor, systemPreferences } = require('electron');
 const constants = require('./constants');
 const AutoLaunch = require('auto-launch')
-const contextMenu = require('electron-context-menu');
+const contextMenu = require('electron-context-menu').default; // ESM-only package; require(esm) doesn't unwrap the default export
 const BadgeGenerator = require('./badge_generator');
 const path = require('path');
 const CSSInjector = require('./utils/cssInjector');
-const Store = require('electron-store');
+const Store = require('electron-store').default; // ESM-only package; require(esm) doesn't unwrap the default export
 const Url = require('url');
 
 // Constants
@@ -98,7 +98,8 @@ function createWindow() {
             spellcheck: true,
             preload: path.join(__dirname, 'preload.js'),
             nodeIntegration: true,
-            contextIsolation: false
+            contextIsolation: false,
+            sandbox: false
         }
     })
     //win.webContents.openDevTools();
@@ -421,7 +422,8 @@ function showSettingsWindow() {
             minimizable: false,
             webPreferences: {
                 nodeIntegration: true,
-                contextIsolation: false
+                contextIsolation: false,
+                sandbox: false
             }});
         settingsWindow.removeMenu();
         
