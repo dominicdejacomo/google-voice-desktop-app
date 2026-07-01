@@ -2,11 +2,11 @@
 const { app, nativeImage, BrowserWindow, Tray, Menu, ipcMain, BrowserView, shell, powerMonitor, systemPreferences } = require('electron');
 const constants = require('./constants');
 const AutoLaunch = require('auto-launch')
-const contextMenu = require('electron-context-menu');
+const contextMenu = require('electron-context-menu').default;
 const BadgeGenerator = require('./badge_generator');
 const path = require('path');
 const CSSInjector = require('./utils/cssInjector');
-const Store = require('electron-store');
+const Store = require('electron-store').default;
 const Url = require('url');
 
 // Constants
