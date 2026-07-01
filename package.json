@@ -45,7 +45,7 @@
   "auto-launch": "^5.0.5",
   "electron-context-menu": "^3.1.1",
   "electron-store": "^8.0.0",
-  "sass": "^1.32.8"
+  "sass": "^1.101.0"
  },
  "devDependencies": {
   "electron": "^14.2.4",
