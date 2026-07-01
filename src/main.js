@@ -98,7 +98,8 @@ function createWindow() {
             spellcheck: true,
             preload: path.join(__dirname, 'preload.js'),
             nodeIntegration: true,
-            contextIsolation: false
+            contextIsolation: false,
+            sandbox: false
         }
     })
     //win.webContents.openDevTools();
@@ -421,7 +422,8 @@ function showSettingsWindow() {
             minimizable: false,
             webPreferences: {
                 nodeIntegration: true,
-                contextIsolation: false
+                contextIsolation: false,
+                sandbox: false
             }});
         settingsWindow.removeMenu();
         
